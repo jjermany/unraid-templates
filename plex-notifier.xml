@@ -18,6 +18,8 @@
   <Icon>https://raw.githubusercontent.com/jjermany/plex-notifier/main/media/logo.png</Icon>
   <WebUI>http://[IP]:[PORT:5000]</WebUI>
 
+  <TemplateURL>https://raw.githubusercontent.com/jjermany/unraid-templates/main/plex-notifier.xml</TemplateURL>
+
   <Config>
     <Name>config</Name>
     <Target>/app/instance</Target>
