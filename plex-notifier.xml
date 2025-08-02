@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <Container>
   <Name>Plex Notifier</Name>
-  <Repository>jjermany/plex-notifier:beta</Repository>
+  <Repository>jjermany/plex-notifier:latest</Repository>
   <Registry>https://hub.docker.com/r/jjermany/plex-notifier</Registry>
   <Network>host</Network>
   <Privileged>false</Privileged>
