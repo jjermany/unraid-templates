@@ -9,7 +9,7 @@ Each template is designed to simplify deployment of helpful and purpose-built co
 | Template Name    | Description                                                                 |
 |------------------|-----------------------------------------------------------------------------|
 | Plex Notifier    | Notifies Plex users via email when new episodes are added to watched shows |
-| ...              | *(Add more as you go)*                                                      |
+| ...              | ...                                                                        |
 
 > More coming soon. You can install any of these directly from this repo in Unraid's **Community Applications** tab.
 
