@@ -1,10 +1,16 @@
-<?xml version="1.0" ?>
-<Container>
+<?xml version="1.0"?>
+<Container version="2">
   <Name>Plex Notifier</Name>
   <Repository>jjermany/plex-notifier:latest</Repository>
   <Registry>https://hub.docker.com/r/jjermany/plex-notifier</Registry>
+
+  <!-- Container runtime -->
   <Network>host</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
   <Privileged>false</Privileged>
+
+  <!-- Metadata -->
   <Support>https://github.com/jjermany/plex-notifier</Support>
   <Project>https://github.com/jjermany/plex-notifier</Project>
   <Overview>
@@ -15,43 +21,29 @@
     📧 All configuration (Plex, Tautulli, SMTP) is done in the Web UI
   </Overview>
   <Category>MediaServer:Notification:Email</Category>
-  <Icon>https://raw.githubusercontent.com/jjermany/plex-notifier/main/media/logo.png</Icon>
-  <WebUI>http://[IP]:[PORT:5000]</WebUI>
-
+  <WebUI>http://[IP]:[PORT:5000]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/jjermany/unraid-templates/main/plex-notifier.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/jjermany/plex-notifier/main/media/logo.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
 
-  <Config>
-    <Name>config</Name>
-    <Target>/app/instance</Target>
-    <Default>/mnt/cache/appdata/plex-notifier</Default>
-    <Mode>rw</Mode>
-    <Description>Stores user config and internal database</Description>
-  </Config>
+  <!-- Ports (host mode ignores mappings, but this keeps the WebUI macro clean) -->
+  <Config Name="WebUI Port" Target="5000" Default="5000" Mode="tcp" Description="Container listens on port 5000" Type="Port" Display="always" Required="true" Mask="false">5000</Config>
 
-  <Environment>
-    <Name>TZ</Name>
-    <Default></Default>
-    <Description>Container timezone</Description>
-  </Environment>
+  <!-- Paths -->
+  <Config Name="Appdata" Target="/app/instance" Default="/mnt/user/appdata/plex-notifier" Mode="rw" Description="Stores user config and internal database" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/plex-notifier</Config>
 
-  <Environment>
-    <Name>SECRET_KEY</Name>
-    <Default></Default>
-    <Description>
-      A secure random string used to sign unsubscribe tokens.
-      ⚠️ Required. Generate with: openssl rand -hex 32
-    </Description>
-  </Environment>
+  <!-- Variables -->
+  <Config Name="Timezone" Target="TZ" Default="America/Chicago" Mode="" Description="Container timezone" Type="Variable" Display="always" Required="false" Mask="false">America/Chicago</Config>
 
-  <Environment>
-    <Name>WEBUI_USER</Name>
-    <Default></Default>
-    <Description>Username for HTTP Basic Auth protecting the WebUI</Description>
-  </Environment>
+  <Config Name="SECRET_KEY" Target="SECRET_KEY" Default="" Mode="" Description="Required. Generate with: openssl rand -hex 32" Type="Variable" Display="always" Required="true" Mask="true"></Config>
 
-  <Environment>
-    <Name>WEBUI_PASS</Name>
-    <Default></Default>
-    <Description>Password for HTTP Basic Auth protecting the WebUI</Description>
-  </Environment>
+  <Config Name="WEBUI_USER" Target="WEBUI_USER" Default="" Mode="" Description="Optional username for HTTP Basic Auth protecting the WebUI" Type="Variable" Display="always" Required="false" Mask="false"></Config>
+
+  <Config Name="WEBUI_PASS" Target="WEBUI_PASS" Default="" Mode="" Description="Optional password for HTTP Basic Auth protecting the WebUI" Type="Variable" Display="always" Required="false" Mask="true"></Config>
 </Container>
