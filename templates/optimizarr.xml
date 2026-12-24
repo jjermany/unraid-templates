@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>optimizarr</Name>
+  <Repository>ghcr.io/jjermany/optimizarr:latest</Repository>
+  <Registry>https://github.com/jjermany/Optimizarr/pkgs/container/optimizarr</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/jjermany/Optimizarr/issues</Support>
+  <Project>https://github.com/jjermany/Optimizarr</Project>
+  <Overview>Optimizarr shrinks your media library. It watches your libraries, queues encoding jobs, and replaces large files with smaller versions encoded on an Intel GPU (Quick Sync / VAAPI). Each library has its own profile for codec, quality, resolution and schedule, and a dashboard shows live progress. On first start, create the admin account with the one-time setup token printed in the container log. It replaces files in your library, so try it on a small test library and keep a backup first.</Overview>
+  <License>MIT</License>
+  <Requires>An Intel GPU that is available on the server as /dev/dri.</Requires>
+  <Category>MediaApp:Video</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/jjermany/unraid-templates/main/templates/optimizarr.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/jjermany/Optimizarr/main/icon.png</Icon>
+  <ExtraParams>--device=/dev/dri:/dev/dri --cap-add=PERFMON --add-host=host.docker.internal:host-gateway</ExtraParams>
+  <Config Name="Data" Target="/data" Default="" Mode="rw" Description="The share that holds your media, for example /mnt/user/data. If you use a download client, it should hold the completed downloads too." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/optimizarr" Mode="rw" Description="Persistent configuration and database storage." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Cache" Target="/cache" Default="/mnt/user/appdata/optimizarr/tmp" Mode="rw" Description="Temporary workspace used during encoding. Place on a fast drive." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Web UI Port" Target="8080" Default="8080" Mode="tcp" Description="Port the web UI is accessible on." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="Media Root" Target="MEDIA_ROOT" Default="/data" Mode="" Description="Folder inside the container where the library picker starts. /data shows the whole share chosen above; /data/media, for example, only shows its media folder." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="VA-API Driver" Target="LIBVA_DRIVER_NAME" Default="iHD" Mode="" Description="VA-API driver name. Use iHD for Intel Gen 8+ / Arc (recommended) or i965 for older hardware." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="QSV Device" Target="QSV_DEVICE" Default="/dev/dri/renderD128" Mode="" Description="Path to the Intel render device used for QSV hardware encoding." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="qmmd Metrics URL" Target="OPTIMIZARR_QMMD_METRICS_URL" Default="" Mode="" Description="Optional qmassa/qmmd Prometheus metrics URL exposed by the Unraid i915 plugin or another host exporter. Leave blank to auto-detect common Docker host addresses." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Session Cookie Secure" Target="OPTIMIZARR_SESSION_COOKIE_SECURE" Default="auto" Mode="" Description="Cookie Secure policy: auto, true, or false." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="PUID" Target="PUID" Default="" Mode="" Description="Optional. Run the app as this user ID instead of root (Unraid default user is 99). Leave blank to keep running as root." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="PGID" Target="PGID" Default="" Mode="" Description="Optional. Group ID used with PUID (Unraid default group is 100)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Trusted Proxy IPs" Target="FORWARDED_ALLOW_IPS" Default="" Mode="" Description="Optional. Comma-separated reverse proxy IPs whose X-Forwarded-For/Proto headers are trusted, so login rate limiting sees real client IPs and Secure cookies work behind HTTPS." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Allowed Origins" Target="OPTIMIZARR_ALLOWED_ORIGINS" Default="" Mode="" Description="Optional. Extra comma-separated origins (e.g. https://optimizarr.example.com) allowed to open the live-update WebSocket when a proxy rewrites the Host header." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Log Level" Target="LOG_LEVEL" Default="INFO" Mode="" Description="Log verbosity: DEBUG, INFO, WARNING or ERROR. Use DEBUG temporarily to see why queued jobs are being held." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Secrets Key Path" Target="OPTIMIZARR_SECRETS_KEY_PATH" Default="/config/optimizarr.secrets.key" Mode="" Description="Path to persisted encryption key for secrets at rest." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+</Container>

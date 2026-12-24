@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>plex-notifier</Name>
+  <Repository>ghcr.io/jjermany/plex-notifier:latest</Repository>
+  <Registry>https://github.com/jjermany/plex-notifier/pkgs/container/plex-notifier</Registry>
+  <Network>host</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/jjermany/plex-notifier/issues</Support>
+  <Project>https://github.com/jjermany/plex-notifier</Project>
+  <Overview>Plex Notifier emails your Plex users when new episodes are added to shows they already watch. It reads watch history from Tautulli or Tracearr, and every email has links to unsubscribe from one show or from everything. Plex, Tautulli or Tracearr, and email (SMTP) are set up in the web interface, which listens on port 5000.</Overview>
+  <Category>MediaServer:Video MediaServer:Other</Category>
+  <WebUI>http://[IP]:[PORT:5000]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/jjermany/unraid-templates/main/templates/plex-notifier.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/jjermany/plex-notifier/main/media/logo.png</Icon>
+  <License>MIT</License>
+  <Requires>A Plex server, Tautulli or Tracearr, and an email account that can send mail over SMTP.</Requires>
+  <Config Name="WebUI Port" Target="5000" Default="5000" Mode="tcp" Description="Port of the web interface. The container uses host networking, so this port must be free on the server." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="Appdata" Target="/app/instance" Default="/mnt/user/appdata/plex-notifier" Mode="rw" Description="Settings, database and logs" Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="SECRET_KEY" Target="SECRET_KEY" Default="" Mode="" Description="A long random string that protects logins and unsubscribe links. Create one in the Unraid terminal with: openssl rand -hex 32" Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="WEBUI_USER" Target="WEBUI_USER" Default="" Mode="" Description="Username for the web interface. Recommended: without a username and password, anyone on your network can open the settings." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="WEBUI_PASS" Target="WEBUI_PASS" Default="" Mode="" Description="Password for the web interface" Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Timezone" Target="TZ" Default="America/Chicago" Mode="" Description="Time zone, for example America/New_York" Type="Variable" Display="always" Required="false" Mask="false"/>
+</Container>

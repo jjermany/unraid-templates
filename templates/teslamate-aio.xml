@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>TeslaMate-AIO</Name>
+  <Repository>ghcr.io/jjermany/teslamate-aio:latest</Repository>
+  <Registry>https://github.com/jjermany/teslamate-aio/pkgs/container/teslamate-aio</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/jjermany/teslamate-aio/issues</Support>
+  <Project>https://github.com/jjermany/teslamate-aio</Project>
+  <Overview>Everything TeslaMate needs in one container: TeslaMate, PostgreSQL, Grafana with the TeslaMate dashboards, and TeslaMateApi, a REST API for Home Assistant and other apps. There is no separate database, Grafana or MQTT container to set up, and PostgreSQL major upgrades are done for you. It can also fill in what fast charging really cost, from Tesla's billing history and receipt emails, with an estimate from posted prices until the bill arrives (optional, off by default). TeslaMate itself is unmodified: the image is built from the official upstream images. This is a community image and is not affiliated with TeslaMate or Tesla.</Overview>
+  <Category>HomeAutomation: Tools:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:4000]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/jjermany/unraid-templates/main/templates/teslamate-aio.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/simonsickle/unraid-templates/main/teslamate/logo.png</Icon>
+  <ExtraParams>--stop-timeout 60</ExtraParams>
+  <Config Name="TeslaMate Web UI" Target="4000" Default="4000" Mode="tcp" Description="TeslaMate web interface (sign in with your Tesla tokens here)" Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="Grafana" Target="3000" Default="3000" Mode="tcp" Description="Grafana dashboards. Default login admin / admin, you are asked to change it." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="TeslaMate API" Target="8080" Default="8080" Mode="tcp" Description="TeslaMateApi REST API (for example for Home Assistant). Read endpoints such as status and drives need no token: keep this port on your home network or put an access check in front of it." Type="Port" Display="always" Required="false" Mask="false"/>
+  <Config Name="MQTT" Target="1883" Default="1883" Mode="tcp" Description="MQTT broker, for example for HedgieMate notifications or Home Assistant. Only answers when MQTT_USERNAME and MQTT_PASSWORD are set. Change the host port if 1883 is already used." Type="Port" Display="always" Required="false" Mask="false"/>
+  <Config Name="Database folder" Target="/var/lib/postgresql" Default="/mnt/user/appdata/teslamate-aio/postgres" Mode="rw" Description="PostgreSQL data: all your drives and charges" Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Grafana folder" Target="/var/lib/grafana" Default="/mnt/user/appdata/teslamate-aio/grafana" Mode="rw" Description="Grafana settings and your password" Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="ENCRYPTION_KEY" Target="ENCRYPTION_KEY" Default="" Mode="" Description="Long random string that encrypts your Tesla tokens. Keep a copy: you need it if you rebuild." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="DATABASE_PASS" Target="DATABASE_PASS" Default="teslamate" Mode="" Description="Internal database password (the database is not reachable from outside the container)" Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="TZ" Target="TZ" Default="America/Chicago" Mode="" Description="Time zone" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="API_TOKEN" Target="API_TOKEN" Default="" Mode="" Description="TeslaMateApi token, at least 32 characters. Needed for commands and logging control (sent as a Bearer token in the Authorization header). Read endpoints do not use it." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="ENABLE_COMMANDS" Target="ENABLE_COMMANDS" Default="false" Mode="" Description="Allow TeslaMateApi to send commands to the car. Also enable the command groups you want with extra variables such as COMMANDS_CLIMATE=true or COMMANDS_CHARGING=true (see the README)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="MQTT_USERNAME" Target="MQTT_USERNAME" Default="" Mode="" Description="Set this and MQTT_PASSWORD to open the MQTT broker to your network (login required). Leave both empty to keep MQTT private to the container." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="MQTT_PASSWORD" Target="MQTT_PASSWORD" Default="" Mode="" Description="Password for MQTT_USERNAME." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="CHARGE_COSTS_ENABLED" Target="CHARGE_COSTS_ENABLED" Default="false" Mode="" Description="Set to true to fill in fast charging costs automatically (see the README). Costs you enter by hand are never changed." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="CHARGE_COSTS_TAX_PERCENT" Target="CHARGE_COSTS_TAX_PERCENT" Default="" Mode="" Description="Sales tax added to estimates, for example 8.25. Empty: use the rate on your newest receipt." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="RECEIPT_IMAP_USER" Target="RECEIPT_IMAP_USER" Default="" Mode="" Description="Mailbox that receives your charging receipts, for example you@gmail.com. The password opens the whole mailbox to this container; a separate mailbox that only gets forwarded receipts avoids that." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="RECEIPT_IMAP_PASSWORD" Target="RECEIPT_IMAP_PASSWORD" Default="" Mode="" Description="Password for that mailbox. Gmail needs an app password." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="RECEIPT_IMAP_HOST" Target="RECEIPT_IMAP_HOST" Default="imap.gmail.com" Mode="" Description="IMAP server of the mailbox" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="RECEIPT_IMAP_FOLDER" Target="RECEIPT_IMAP_FOLDER" Default="" Mode="" Description="Mail folder or Gmail label to read. Empty: All Mail at Gmail, INBOX elsewhere." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="TESLA_CLIENT_ID" Target="TESLA_CLIENT_ID" Default="" Mode="" Description="Client ID of your app on developer.tesla.com, for real Supercharger bills" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="TESLA_CLIENT_SECRET" Target="TESLA_CLIENT_SECRET" Default="" Mode="" Description="Client Secret of that app" Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="TESLA_REDIRECT_URI" Target="TESLA_REDIRECT_URI" Default="" Mode="" Description="Only if the redirect URI of that app is not https://your-domain/callback: the redirect URI exactly as entered there." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="TESLA_FLEET_REGION" Target="TESLA_FLEET_REGION" Default="na" Mode="" Description="Tesla region: na (North America, Asia-Pacific) or eu (Europe, Middle East, Africa)" Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="DCFC_API_KEY" Target="DCFC_API_KEY" Default="" Mode="" Description="Optional DCFC Tracker API key for hour-by-hour price estimates, including Superchargers" Type="Variable" Display="always" Required="false" Mask="true"/>
+</Container>
