@@ -1,40 +1,34 @@
-# Jermcee's Unraid Templates
+# Jermcee's Unraid templates
 
-This repository contains custom Docker container templates for use with Unraid's Community Applications plugin.
+Docker templates for my apps, for Unraid's Community Applications.
 
-Each template is designed to simplify deployment of helpful and purpose-built containers for media servers, home automation, and more.
+| App | What it does | Template |
+| --- | --- | --- |
+| [TeslaMate-AIO](https://github.com/jjermany/teslamate-aio) | TeslaMate, PostgreSQL, Grafana and TeslaMateApi in one container, with optional real fast-charging costs | [teslamate-aio.xml](templates/teslamate-aio.xml) |
+| [Optimizarr](https://github.com/jjermany/Optimizarr) | Shrinks a media library by re-encoding it on an Intel GPU | [optimizarr.xml](templates/optimizarr.xml) |
+| [Plex Notifier](https://github.com/jjermany/plex-notifier) | Emails Plex users about new episodes of shows they watch | [plex-notifier.xml](templates/plex-notifier.xml) |
 
-## 📦 Available Templates
+## Install without Community Applications
 
-| Template Name    | Description                                                                 |
-|------------------|-----------------------------------------------------------------------------|
-| Plex Notifier    | Notifies Plex users via email when new episodes are added to watched shows |
-| ...              | ...                                                                        |
+In the Unraid terminal, with the file name of the app you want:
 
-> More coming soon. You can install any of these directly from this repo in Unraid's **Community Applications** tab.
+```bash
+wget -P /boot/config/plugins/dockerMan/templates-user/ https://raw.githubusercontent.com/jjermany/unraid-templates/main/templates/teslamate-aio.xml
+```
 
-## 🔧 How to Use
+Then open the Docker tab, choose **Add Container** and pick the app from the template list.
 
-To add this template repo to Unraid:
+## Help
 
-1. Go to **Unraid → Docker → Add Container**
-2. Click **Template Repositories** (at the bottom)
-3. Add this URL: https://github.com/jjermany/unraid-templates
-4. Click **Apply**, and all templates in this repo will appear in the Docker template dropdown.
+Open an issue in the app's own repository, linked in the table above.
 
-## 📁 Template Structure
+## Adding or changing a template
 
-Each XML file inside the `templates/` folder defines a specific Docker container.
+- One XML file per app in `templates/`. The rules are in Unraid's [field reference](https://ca.unraid.net/submit/help/xml-field-reference).
+- Starting values go in `Default`; the `Config` element itself stays empty. Never commit a template copied from a server: it holds real passwords and keys.
+- When an app gets a new setting, add it here too. TeslaMate-AIO and Optimizarr also keep a template in their own repository.
+- After a change, run **Validate** and **Scan** on the [submission page](https://ca.unraid.net/submit/new).
 
-- `templates/plex-notifier.xml`  
-- `templates/another-container.xml`
+## License
 
-Each includes a minimal `<Overview>` tag for a friendly description in the Unraid UI.
-
-## 🤝 Contributions
-
-Feel free to fork and submit pull requests for additional Unraid templates or improvements.
-
----
-
-Let me know if you'd like to add a license section, badge (e.g., MIT), or GitHub Actions build status. I can adjust based on whether you want to keep it minimal or lean more professional.
+[MIT](LICENSE)
